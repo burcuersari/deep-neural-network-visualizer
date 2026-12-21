@@ -1,0 +1,1 @@
+{"format": "ai-nv-mlp", "name": "arch_only", "inputDim": 3, "layers": [{"units": 6, "activation": "relu"}, {"units": 3, "activation": "sigmoid"}], "seed": 42}
