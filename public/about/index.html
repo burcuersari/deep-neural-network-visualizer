@@ -3,181 +3,154 @@
 <head>
 <meta charset="utf-8">
 <title>Deep Neural Network Visualizer guide</title>
-<meta name="claude:search" content="Introduction website for the Deep Neural Network Visualizer, a browser app that shows small neural networks learning step by step. Explains what the app is, the MLP, CNN, RNN and Transformer networks it covers, how to use it and what to do with it, with real screenshots, a small training demo to click through, and links to the live app and its GitHub code. Blue, white and dark slate landing page.">
+<meta name="claude:search" content="Introduction website for the Deep Neural Network Visualizer, a browser app that shows small neural networks learning step by step. Explains what the app is, the MLP, CNN, RNN and Transformer networks it covers, how to use it and what to do with it, with real screenshots, a small training demo to click through, and links to the live app and its GitHub code. Looks like a student notebook: squared paper, a green chalkboard and handwritten notes.">
 <meta name="description" content="See how neural networks learn, step by step, in your browser. What the Deep Neural Network Visualizer is, how to use it and what you can do with it.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Cpath d='M8 10L24 16M8 22L24 16M8 10L8 22' stroke='%23009E73' stroke-width='2'/%3E%3Ccircle cx='8' cy='10' r='3' fill='%2356B4E9'/%3E%3Ccircle cx='8' cy='22' r='3' fill='%2356B4E9'/%3E%3Ccircle cx='24' cy='16' r='3.5' fill='%23E69F00'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#0f172a);--ink:light-dark(#0f172a,#e8eef7);--soft:light-dark(#465268,#a9b6ca);--line:light-dark(#d5dce6,#2a3854);
---sky:light-dark(#56b4e9,#0d4468);--skyink:light-dark(#0f172a,#eef7fd);--link:light-dark(#075985,#7cc8f3);--sel:light-dark(#e3f3fc,#12324a);--sun:#f0b429}
+--bg:light-dark(#fbfaf5,#20241f);--grid:light-dark(#dfe6ea,#2b312b);--ink:light-dark(#23262b,#ece9df);--soft:light-dark(#555a60,#b9b8ac);--line:light-dark(#b9bfc2,#4b524a);
+--pen:light-dark(#22409a,#a9bdf5);--red:light-dark(#c2362b,#ff9384);--note:light-dark(#f7e3a0,#4a411f);--print:light-dark(#fff,#33382f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color:var(--ink);font:18px/1.6 'Source Sans 3',system-ui,sans-serif;overflow-x:clip;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/26px 26px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3,p,ul,ol,figure{margin:0}
-h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(36px,5.2vw,52px)}h2{font-size:clamp(30px,4vw,42px)}
-h3{font-size:20px;line-height:1.25;font-weight:700}
-a{color:var(--link)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,52px);font-weight:700}h2{font-size:clamp(29px,3.4vw,36px);font-weight:700}h3{font-size:22px;font-weight:700}
+a{color:var(--pen);text-underline-offset:3px}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible,.shot:focus-visible{outline:3px solid #e69f00;outline-offset:3px}
-.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
-.in{max-width:1180px;margin-inline:auto}
-.lead{font-size:clamp(18px,1.7vw,20px);max-width:60ch;margin-top:18px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.in{max-width:1060px;margin-inline:auto}
+.band{padding:clamp(40px,5.5vw,76px) max(5vw,16px)}
+.text{max-width:66ch}.text p+p,h2+p{margin-top:14px}
 .soft{color:var(--soft)}
-.dark{background:#0f172a;color:#e8eef7;--soft:#a9b6ca;--line:#2a3854;--link:#7cc8f3}
-.cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent}
-.go{background:#0f172a;color:#fff}.go:hover{background:#23304d}
-.alt{border-color:currentColor;color:inherit}.alt:hover{background:rgb(255 255 255/.22)}
-.sun{background:var(--sun);color:#0f172a}.sun:hover{background:#ffc94d}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hand{font:700 25px/1.1 Caveat,'Segoe Print',cursive;color:var(--red)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:3px;font-weight:700;text-decoration:none;background:#22409a;color:#fff;border:0}
+.btn:hover{background:#17307c}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
+.row>a:not(.btn){font-weight:600;padding:10px 0}
 
-header{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--skyink)}
-header .in{display:flex;align-items:center;gap:22px;min-height:64px;padding-inline:0}
-header{padding-inline:max(5vw,16px)}
-.name{font-weight:800;color:inherit;text-decoration:none;line-height:1.15;margin-right:auto}
-header nav{display:flex;gap:4px}
-header nav a{color:inherit;text-decoration:none;font-weight:600;font-size:16px;padding:10px}
-header nav a:hover{text-decoration:underline;text-underline-offset:5px}
-header .cta{min-height:44px;padding:0 18px;white-space:nowrap}
+header{padding:18px max(5vw,16px) 0}
+header nav{display:flex;flex-wrap:wrap;gap:0 24px}
+header a{padding:10px 0;color:var(--ink);text-decoration:none;font-weight:600}header a:hover{text-decoration:underline}
 
-.hero{background:linear-gradient(var(--sky) 72%,var(--bg) 72%);color:var(--skyink);padding-top:clamp(28px,4vw,52px);padding-bottom:0}
-.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 56px;align-items:end}
-.hero .lead,.hero .row{margin-top:0}.hero .row{margin-top:22px}
-.shot{border:0;padding:0;background:#0f172a;display:block;width:100%;border-radius:14px;overflow:hidden;cursor:zoom-in;outline:1px solid #2a3854}
-.hero .shot{margin-top:clamp(28px,4vw,48px);box-shadow:0 24px 60px rgb(4 25 44/.38)}
-.cap{font-size:15px;color:var(--soft);margin-top:12px;max-width:75ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:44px 60px;align-items:center}
+.hero p{margin-top:18px;font-size:20px;max-width:46ch}
+.see{display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1.32fr);gap:8px;align-items:center}
+.see svg,.down{overflow:visible;fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.see .hand,.ans .hand{margin-bottom:8px;display:block}
+.see img,.ans img{border:7px solid var(--print);box-shadow:0 2px 7px rgb(0 0 0/.28);width:100%}
+.see figure:first-child{transform:rotate(-1.6deg)}.see figure:last-child{transform:rotate(.7deg)}
+.ans{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.ans .hand{align-self:end}.ans img{grid-column:1/-1}.down{width:44px;height:52px;margin-top:-10px}
 
-.what{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px}
-.what p+p{margin-top:16px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:3px solid var(--ink)}
-.facts div{padding:18px 20px 0 0}.facts b{display:block;font-size:22px;font-weight:800;line-height:1.2}
-.facts span{display:block;color:var(--soft);font-size:16px;margin-top:4px}
+.shot{border:7px solid var(--print);padding:0;background:#0f172a;display:block;width:100%;cursor:zoom-in;box-shadow:0 2px 7px rgb(0 0 0/.28);border-radius:0}
+.shot img{width:100%}
+.cap{font-size:16px;color:var(--soft);margin-top:10px;max-width:70ch}
 
-.demo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px 56px;align-items:center;margin-top:36px}
+.board{background:#28493d;color:#f3f1e6;--soft:#cfdccf;--red:#ffb3a3}
+.board .hand{color:#ffe28a}
+.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;align-items:center;margin-top:24px}
 .demo svg{width:100%;height:auto;display:block}
-.demo svg text{font:700 14px 'JetBrains Mono',monospace;fill:#f8fafc;text-anchor:middle}
-.demo svg .l{font:500 13px Figtree,sans-serif;fill:#a9b6ca}
-.demo circle{stroke:#94a3b8;stroke-width:1.5}
-.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.phases span{padding:9px 4px;text-align:center;border-bottom:4px solid #2a3854;color:#a9b6ca;font-weight:600;font-size:15px;line-height:1.2;display:flex;align-items:end;justify-content:center}
-.phases .on{color:#fff}
-.phases .on:nth-child(1){border-color:#56b4e9}.phases .on:nth-child(2){border-color:#f0e442}.phases .on:nth-child(3){border-color:#e69f00}.phases .on:nth-child(4){border-color:#00b886}
-#say{min-height:8.2em;margin-top:22px}#say b{display:block;font-size:22px;margin-bottom:6px}
-.demo .row{margin-top:8px}.demo .alt{background:none}
-.num{font:700 16px 'JetBrains Mono',monospace;margin-top:20px;color:#f0e442}
+.demo svg text{font:700 15px 'Source Sans 3',sans-serif;fill:#fff;text-anchor:middle}
+.demo svg .l{font:600 20px Caveat,cursive;fill:#f3f1e6}
+.demo circle{stroke:#f3f1e6;stroke-width:2}
+.phases{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600;color:#a9c0b1}
+.phases .on{color:#ffe28a;text-decoration:underline 3px;text-underline-offset:6px}
+#say{min-height:8.4em;margin-top:18px}#say b{display:block;font:700 32px/1.1 Caveat,cursive;margin-bottom:6px}
+.demo .btn{background:#f3f1e6;color:#1d352c}.demo .btn:hover{background:#fff}
+#again{background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0}
+.demo .row{margin-top:4px}.num{margin-top:12px;color:#cfdccf}
 
-[role=tablist]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;gap:8px}
-[role=tab]{background:none;border:2px solid var(--line);border-radius:10px;min-height:64px;padding:8px 16px;text-align:left;font-weight:700;font-size:18px;line-height:1.2}
-[role=tab] small{display:block;font-weight:500;font-size:15px;color:var(--soft);margin-top:2px}
-[role=tab]:hover{border-color:var(--link)}
-[role=tab][aria-selected=true]{background:var(--sel);border-color:var(--link)}
-[role=tabpanel]{margin-top:24px}[role=tabpanel][hidden]{display:none}
-.pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;margin-top:24px}
-.pane h3{margin-bottom:6px}
-.pane ul{padding-left:20px}.pane li+li{margin-top:6px}
+[role=tablist]{display:flex;flex-wrap:wrap;margin-top:24px;gap:0 26px;border-bottom:2px solid var(--line)}
+[role=tab]{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;min-height:48px;padding:8px 0;font-weight:700;font-size:19px}
+[role=tab] small{display:none}
+[role=tab]:hover{color:var(--pen)}
+[role=tab][aria-selected=true]{color:var(--pen);border-color:var(--pen)}
+[role=tabpanel]{margin-top:22px}[role=tabpanel][hidden]{display:none}
+.pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 52px;margin-top:22px}
+.pane h3{margin-bottom:6px}.pane ul{padding-left:20px}.pane li+li{margin-top:6px}
 
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:36px 56px;align-items:center}
-.views{list-style:none;padding:0;margin-top:26px}
-.views li{padding:11px 0;border-top:1px solid var(--line)}
-.views b{font-weight:700}
+.pic{position:relative;margin-top:26px}
+.pic i{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border:3px solid #ff6b5a;border-radius:52% 48% 55% 45%/48% 55% 45% 52%;background:#fffdf4;color:#b3271c;font:700 27px/31px Caveat,cursive;text-align:center;pointer-events:none}
+.steps{list-style:none;padding:0;counter-reset:s;margin-top:32px;columns:2;column-gap:56px}
+.steps li{counter-increment:s;padding:0 0 22px 44px;position:relative;break-inside:avoid}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-7px;font:700 42px/1 Caveat,cursive;color:var(--red)}
+.steps b{font-weight:700}
 
-.steps{list-style:none;padding:0;counter-reset:s;margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:34px 48px}
-.steps li{counter-increment:s;padding-left:58px;position:relative}
-.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;background:var(--sky);color:var(--skyink);font-weight:800;display:grid;place-items:center}
-.steps p{margin-top:6px;color:var(--soft)}
-kbd{font:600 .92em Figtree,sans-serif;border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--sel);color:var(--ink);white-space:nowrap}
+.try{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 44px;align-items:center;margin-top:40px}
+.try p{margin-top:8px}
+.try.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.try.flip>:first-child{order:2}
+.try.small{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 
-.uses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px 48px;margin-top:36px}
-.uses .shot{aspect-ratio:2040/1230}.uses img{width:100%;height:100%;object-fit:cover;object-position:left top}
-.uses h3{margin-top:18px}.uses p{margin-top:6px;color:var(--soft)}
+.note{background:var(--note)}
+.wrap{margin-top:26px}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-top:1px solid color-mix(in srgb,currentColor 38%,transparent)}
+thead th{border-top:0;padding-top:0}tbody th{white-space:nowrap}
 
-.sky{background:var(--sky);color:var(--skyink)}
-.wrap{margin-top:32px}
-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
-th,td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
-thead th{border-top:0;padding-top:0}tbody th{font-weight:800;white-space:nowrap}
-
-.faq{max-width:820px;margin-top:28px}
-details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
-summary{font-weight:700;font-size:18px;padding:16px 0;cursor:pointer}
-details p{padding-bottom:20px;color:var(--soft);max-width:68ch}
-
-.end{text-align:center}.end .lead{margin-inline:auto}.end .row{justify-content:center}
-.dark .alt:hover{background:#1e2a44}
-footer{border-top:1px solid #2a3854;padding:28px max(5vw,16px);font-size:15px}
-footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;color:#a9b6ca}
-footer a{overflow-wrap:anywhere}
+dl{margin-top:20px;max-width:70ch}dt{font-weight:700;margin-top:20px}
+footer{padding:26px max(5vw,16px) 40px;font-size:16px;color:var(--soft)}
+footer .in{border-top:2px solid var(--line);padding-top:20px}footer p+p{margin-top:6px}
 
 dialog{border:0;padding:0;background:#0f172a;color:#fff;max-width:none;max-height:none;width:100%;height:100%;overflow:auto}
 dialog img{width:max(100%,1100px);max-width:none}
-#shut{position:fixed;top:14px;right:14px;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--sun);color:#0f172a;font-weight:700}
+#shut{position:fixed;top:14px;right:14px;min-height:44px;padding:0 20px;border:0;border-radius:3px;background:#fffdf4;color:#23262b;font-weight:700}
 
-@media(max-width:940px){header nav{display:none}}
-@media(max-width:800px){.top,.what,.demo,.split,.pane{grid-template-columns:minmax(0,1fr)}.facts,[role=tablist]{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding-bottom:8px}.hero{background:linear-gradient(var(--sky) 82%,var(--bg) 82%)}}
-@media(max-width:600px){.uses{grid-template-columns:minmax(0,1fr)}.hero .cta{flex:1 1 100%}
-.phases span{font-size:14px}[role=tab]{padding:8px 12px}
-thead{display:none}tr{display:block;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}th,td{display:block;border:0;padding:2px 0}tbody th{font-size:19px}td::before{content:attr(data-l) ": ";font-weight:700}}
+@media(max-width:800px){.hero,.demo,.pane,.try,.try.flip,.try.small{grid-template-columns:minmax(0,1fr)}.try.flip>:first-child{order:0}.steps{columns:1}}
+@media(max-width:600px){[role=tablist]{gap:0 14px}[role=tab]{font-size:17px}.see{grid-template-columns:minmax(0,1fr) 34px minmax(0,1.32fr)}.hand{font-size:22px}.pic i{width:27px;height:27px;font-size:20px;line-height:22px;border-width:2px}
+.shot,.see img,.ans img{border-width:4px}
+thead{display:none}tr{display:block;padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 38%,transparent)}th,td{display:block;border:0;padding:2px 0}tbody th{font-size:19px}td::before{content:attr(data-l) ": ";font-weight:700}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="in">
-  <a class="name" href="#top">Deep Neural Network Visualizer</a>
-  <nav aria-label="Page sections"><a href="#what">What it is</a><a href="#networks">Networks</a><a href="#how">How to use it</a><a href="#ideas">What you can do</a><a href="https://github.com/burcuersari/deep-neural-network-visualizer">GitHub</a></nav>
-  <a class="cta go" href="https://burcuersari.github.io/deep-neural-network-visualizer/">Open the app</a>
-</div></header>
-
-<main id="top">
-<section class="band hero"><div class="in">
-  <div class="top">
-    <h1>See how a neural network learns, step by step</h1>
-    <div>
-      <p class="lead">The Deep Neural Network Visualizer runs small networks in your browser and shows every number inside them while they train.</p>
-      <div class="row"><a class="cta go" href="https://burcuersari.github.io/deep-neural-network-visualizer/">Open the app</a><a class="cta alt" href="https://github.com/burcuersari/deep-neural-network-visualizer">See the code on GitHub</a></div>
-    </div>
+<header><nav class="in" aria-label="Page sections"><a href="#what">What it is</a><a href="#networks">Networks</a><a href="#how">How to use it</a><a href="#ideas">Things to try</a><a href="https://github.com/burcuersari/deep-neural-network-visualizer">GitHub</a></nav></header>
+<main>
+<section class="band"><div class="in hero">
+  <div>
+    <h1>Deep Neural Network Visualizer</h1>
+    <p>Draw a number, train a small network, or click on a layer and read the calculation. It all runs in your browser, with real numbers.</p>
+    <div class="row"><a class="btn" href="https://burcuersari.github.io/deep-neural-network-visualizer/">Open the app</a><a href="https://github.com/burcuersari/deep-neural-network-visualizer">Code on GitHub</a></div>
   </div>
-  <button class="shot" type="button"><img src="img/app.webp" width="2040" height="1230" alt="The app training a small network on XOR: two inputs, four hidden neurons and one output joined by green and pink weights, with the loss chart falling below its target line"></button>
-  <p class="cap">The app after 227 rounds of training on XOR. Green lines are positive weights and pink lines are negative ones. Select any picture on this page to enlarge it.</p>
-</div></section>
-
-<section class="band" id="what"><div class="in">
-  <div class="what">
-    <h2>A neural network you can open up and look inside</h2>
-    <div>
-      <p>Neural networks are often taught with fixed diagrams and formulas. This app puts a real one in front of you. It is small enough to follow by eye, and every value on screen is calculated live as the network trains.</p>
-      <p>You can run one step at a time, pause anywhere, and click a layer to see its calculation with the actual numbers filled in. It is made for students first, and for anyone curious about how AI models work.</p>
+  <div>
+    <div class="see">
+      <figure><span class="hand">you draw this</span><img src="img/drawn.webp" width="284" height="282" alt="A 3 drawn by hand in the app"></figure>
+      <svg viewBox="0 0 62 50" aria-hidden="true"><path d="M3 31C16 15 36 14 56 25M43 13L57 25L41 34"/></svg>
+      <figure><span class="hand">the network sees this</span><img src="img/pixels.webp" width="424" height="423" alt="The same 3 as an 8 by 8 grid of numbers"></figure>
     </div>
-  </div>
-  <div class="facts">
-    <div><b>4 network types</b><span>MLP, CNN, RNN and Transformer</span></div>
-    <div><b>Real calculations</b><span>Nothing on screen is pre-drawn</span></div>
-    <div><b>Nothing to install</b><span>It opens in a browser, with no account</span></div>
-    <div><b>Your files stay with you</b><span>Uploads are read only in your browser</span></div>
+    <figure class="ans"><span class="hand">and it answers: 3</span><svg class="down" viewBox="0 0 44 52" aria-hidden="true"><path d="M6 6C26 8 32 22 27 44M15 33L27 46L38 31"/></svg><img src="img/answer.webp" width="1209" height="190" alt="Bars for the digits 0 to 9, with only the bar for 3 filled"></figure>
   </div>
 </div></section>
 
-<section class="band dark" id="step"><div class="in">
-  <h2>Try one training step here</h2>
-  <p class="lead soft">Every network in the app learns by repeating the same four moves. This tiny one should answer 1 when its inputs are 1 and 0.</p>
+<section class="band" id="what" style="padding-top:0"><div class="in"><div class="text">
+  <h2>What is it?</h2>
+  <p>A neural network is a lot of small calculations stacked in layers. In a textbook you usually see it as circles, arrows and formulas. Here you can run one and look at the numbers while they change.</p>
+  <p>The networks are tiny on purpose, so you can follow them by eye. You can go one step at a time, stop when something looks strange, and click any layer to see how its values were calculated.</p>
+  <p>It is mainly for students who are learning this for the first time. You don't need to install anything or make an account.</p>
+</div></div></section>
+
+<section class="band board" id="step"><div class="in">
+  <h2>How does a network learn?</h2>
+  <p class="text">By repeating four moves. Try them on this small one. Its inputs are 1 and 0, and we want it to answer 1.</p>
   <div class="demo">
-    <svg id="net" viewBox="0 0 400 270" role="img" aria-label="A network with two inputs, two hidden neurons and one output"></svg>
+    <svg id="net" viewBox="0 0 400 250" role="img" aria-label="A network with two inputs, two hidden neurons and one output"></svg>
     <div>
       <div class="phases" id="phases"><span>Forward</span><span>Loss</span><span>Backward</span><span>Update weights</span></div>
       <div id="say" aria-live="polite"></div>
-      <div class="row"><button class="cta sun" id="next" type="button">Run Forward</button><button class="cta alt" id="again" type="button">Start over</button></div>
+      <div class="row"><button class="btn" id="next" type="button">Run Forward</button><button id="again" type="button">Start over</button></div>
       <p class="num" id="count"></p>
     </div>
   </div>
 </div></section>
 
 <section class="band" id="networks"><div class="in">
-  <h2>Four kinds of network, from simple to modern</h2>
+  <h2>The networks inside</h2>
   <div role="tablist" aria-label="Network types">
     <button role="tab" id="t-mlp" aria-controls="p-mlp" aria-selected="true">MLP<small>The basic network</small></button>
     <button role="tab" id="t-cnn" aria-controls="p-cnn" aria-selected="false" tabindex="-1">CNN<small>For images</small></button>
@@ -206,48 +179,34 @@ thead{display:none}tr{display:block;padding:14px 0;border-top:1px solid color-mi
   </div>
 </div></section>
 
-<section class="band dark"><div class="in split">
-  <div>
-    <h2>Click a layer to see its math</h2>
-    <p class="lead soft">Each layer opens into a set of cards. Pick one and only that view appears, with a short note on how it was calculated.</p>
-    <ul class="views">
-      <li><b>Forward math</b> <span class="soft">how one value is worked out</span></li>
-      <li><b>Matrix or sliding window view</b> <span class="soft">the whole layer at once</span></li>
-      <li><b>Activation</b> <span class="soft">how each value is reshaped</span></li>
-      <li><b>Gradients</b> <span class="soft">how the weights are corrected</span></li>
-      <li><b>Code</b> <span class="soft">the same layer in PyTorch and NumPy</span></li>
-    </ul>
-  </div>
-  <figure><button class="shot" type="button"><img src="img/layer.webp" width="1591" height="807" loading="lazy" alt="The sliding window card: a 3 by 3 filter over an image, with the weights and the resulting grid of numbers"></button>
-  <figcaption class="cap">Inside a CNN layer. The dashed yellow square is the patch of image that the filter is reading.</figcaption></figure>
-</div></section>
-
-<section class="band" id="how"><div class="in">
+<section class="band" id="how" style="padding-top:0"><div class="in">
   <h2>How to use it</h2>
-  <p class="lead soft">Your first run takes about five minutes. Use a computer if you can, because the app is designed for a wide screen.</p>
+  <p class="text">The numbers on the picture match the steps below. A laptop or desktop is best, because the app needs a wide screen.</p>
+  <div class="pic"><button class="shot" type="button"><img src="img/app.webp" width="2040" height="1230" loading="lazy" alt="The app while training on XOR, with numbered marks on the controls"></button>
+    <i style="left:7%;top:-0.5%">1</i><i style="left:40%;top:-0.5%">2</i><i style="left:59.5%;top:-0.5%">3</i><i style="left:48%;top:21%">4</i><i style="left:80%;top:2.8%">5</i><i style="left:66%;top:94%">6</i></div>
   <ol class="steps">
-    <li><h3>Open the app</h3><p>Go to <a href="https://burcuersari.github.io/deep-neural-network-visualizer/">the live app</a>. It starts with an MLP and the XOR Convergence example already loaded.</p></li>
-    <li><h3>Run one training step</h3><p>Press <kbd>Forward</kbd>, <kbd>Loss</kbd>, <kbd>Backward</kbd> and <kbd>Update Weights</kbd> in that order. The next button to press is highlighted.</p></li>
-    <li><h3>Let it train</h3><p>Choose <kbd>10x</kbd> and press <kbd>Play</kbd>. Watch the loss chart at the bottom fall. To go slowly, choose <kbd>By layer</kbd> and press <kbd>Next</kbd>.</p></li>
-    <li><h3>Look inside a layer</h3><p>Pause, then click Layer 1. Choose a card, and hover over the numbers to see where each one came from. Press <kbd>Esc</kbd> to go back.</p></li>
-    <li><h3>Change something</h3><p>Move the learning rate slider <i>η</i>, or open <kbd>Architecture…</kbd> to add layers and neurons. Train again and compare.</p></li>
-    <li><h3>Switch networks</h3><p>Use the <kbd>Model</kbd> menu for CNN, RNN and Transformer. The <kbd>Guide</kbd> button explains every term in plain words.</p></li>
+    <li><b>Pick a network.</b> The app opens with an MLP and an example called XOR. Change them with the Model and Preset menus.</li>
+    <li><b>Do one step by hand.</b> Press Forward, Loss, Backward and Update Weights in that order. The next button lights up.</li>
+    <li><b>Then let it run.</b> Press Play. If it goes too fast, choose By layer and press Next to move one layer at a time.</li>
+    <li><b>Click a layer.</b> It opens with cards for the math, the gradients and the code. Hover over a number to see where it came from. Esc takes you back.</li>
+    <li><b>Change the network.</b> Add layers or neurons in Architecture, or move the learning rate slider (η) on the left.</li>
+    <li><b>Watch the loss.</b> It shows how wrong the network is, so it should go down. Stuck on a word? The Guide button explains the terms.</li>
   </ol>
 </div></section>
 
 <section class="band" id="ideas" style="padding-top:0"><div class="in">
-  <h2>What you can do with it</h2>
-  <div class="uses">
-    <div><button class="shot" type="button"><img src="img/digit.webp" width="2040" height="1230" loading="lazy" alt="A hand-drawn 3 in the app, recognised as the digit 3"></button><h3>Draw a digit and have it recognised</h3><p>Here a hand-drawn 3 becomes an 8 × 8 image, and the network picks 3. Follow it through each layer to see why.</p></div>
-    <div><button class="shot" type="button"><img src="img/attention.webp" width="1587" height="807" loading="lazy" alt="Attention scores and weights for eight tokens"></button><h3>See what attention looks at</h3><p>Bright cells show which earlier tokens each position uses. The hatched area is the future, which the model may not see.</p></div>
-    <div><button class="shot" type="button"><img src="img/dead.webp" width="1428" height="663" loading="lazy" alt="A hidden neuron outlined in orange and marked dead"></button><h3>Find out why training goes wrong</h3><p>Raise the learning rate, watch a neuron die, or see a gradient vanish. Then open the exact update that caused it.</p></div>
-    <div><button class="shot" type="button"><img src="img/upload.webp" width="1146" height="658" loading="lazy" alt="The upload window for a model or a dataset"></button><h3>Train on your own data</h3><p>Upload a dataset or a small model and step through it like the built-in examples. Use Export to keep your work.</p></div>
-  </div>
+  <h2>Things to try</h2>
+  <div class="try"><button class="shot" type="button"><img src="img/layer.webp" width="1592" height="808" loading="lazy" alt="A 3 by 3 filter over an image, with its weights and the resulting numbers"></button>
+    <div><h3>Follow a filter across an image</h3><p>Open Conv 1 in the Stripes CNN and choose Sliding window. The dashed yellow square is the part of the image the filter is reading.</p></div></div>
+  <div class="try flip"><button class="shot" type="button"><img src="img/dead.webp" width="1428" height="663" loading="lazy" alt="A hidden neuron circled in orange and marked dead"></button>
+    <div><h3>Break a network</h3><p>Run the Dying ReLU Demo. The learning rate is too high, and after a few rounds one neuron stops working for good. The app pauses there so you can look at the update that did it.</p></div></div>
+  <div class="try"><button class="shot" type="button"><img src="img/attention.webp" width="1588" height="808" loading="lazy" alt="Attention scores and weights for eight tokens"></button>
+    <div><h3>See where a Transformer looks</h3><p>Open Attention in the Transformer. The brighter a cell is, the more that letter uses the earlier one. The striped part is the future, which it isn't allowed to see.</p></div></div>
 </div></section>
 
-<section class="band sky" id="upload"><div class="in">
-  <h2>Bring your own data or model</h2>
-  <p class="lead">Press <b>Upload…</b> in the app or drop a file onto it. Networks are kept small on purpose, so that every number stays readable.</p>
+<section class="band note" id="upload"><div class="in">
+  <h2>Using your own data or model</h2>
+  <p class="text">Press Upload in the app, or drop a file onto it. The app includes short export snippets for bringing in a model. Files are read in your browser and never sent anywhere. Reloading clears them, so save your work with Export.</p>
   <div class="wrap"><table>
     <thead><tr><th>Network</th><th>Data you can upload</th><th>Largest network</th></tr></thead>
     <tbody>
@@ -260,27 +219,18 @@ thead{display:none}tr{display:block;padding:14px 0;border-top:1px solid color-mi
 </div></section>
 
 <section class="band"><div class="in">
-  <h2>Good to know</h2>
-  <div class="faq">
-    <details open><summary>Do I need to know math or programming?</summary><p>No. You can press Play, watch the network learn and read the short notes. The equations and code are there when you want them.</p></details>
-    <details><summary>Does it work on a phone?</summary><p>It opens, but the app is laid out for a screen at least 1280 pixels wide and shrinks to fit smaller ones. A laptop or desktop is much more comfortable.</p></details>
-    <details><summary>Where do my uploaded files go?</summary><p>Nowhere. They are read inside your browser and are not sent to a server. Reloading the page clears them, so use Export / Import to save your work.</p></details>
-    <details><summary>Can I see or run the code myself?</summary><p>Yes. The source is in the <a href="https://github.com/burcuersari/deep-neural-network-visualizer">GitHub repository</a>. Download it, run <code>npm ci</code> and then <code>npm run dev</code>.</p></details>
-    <details><summary>Can I use it if I am colour-blind?</summary><p>The app uses the Okabe-Ito palette, which was designed to stay distinguishable with common types of colour blindness.</p></details>
-  </div>
-</div></section>
-
-<section class="band dark end"><div class="in">
-  <h2>Start with one training step</h2>
-  <p class="lead soft">Open the app, press Forward, and see what changes.</p>
-  <div class="row"><a class="cta sun" href="https://burcuersari.github.io/deep-neural-network-visualizer/">Open the app</a><a class="cta alt" href="https://github.com/burcuersari/deep-neural-network-visualizer">See the code on GitHub</a></div>
+  <h2>A few questions</h2>
+  <dl>
+    <dt>Do I need to know math or programming?</dt><dd>No. You can press Play and read the short notes. The equations and code are there when you want them.</dd>
+    <dt>Does it work on a phone?</dt><dd>It opens, but everything gets very small. The app is laid out for a screen at least 1280 pixels wide.</dd>
+    <dt>Can I run it on my own computer?</dt><dd>Yes. Download the code from <a href="https://github.com/burcuersari/deep-neural-network-visualizer">GitHub</a>, then run <code>npm ci</code> and <code>npm run dev</code>.</dd>
+    <dt>I'm colour-blind. Can I still use it?</dt><dd>The app uses the Okabe-Ito colours, which were chosen to stay distinguishable with common types of colour blindness.</dd>
+  </dl>
+  <div class="row"><a class="btn" href="https://burcuersari.github.io/deep-neural-network-visualizer/">Open the app</a><a href="https://github.com/burcuersari/deep-neural-network-visualizer">Code on GitHub</a></div>
 </div></section>
 </main>
-
-<footer class="dark"><div class="in">
-  <span>Deep Neural Network Visualizer, by <a href="https://github.com/burcuersari">burcuersari</a></span>
-  <span>Digits CNN trained on the UCI Optical Recognition of Handwritten Digits data set (E. Alpaydin, C. Kaynak, 1998; CC BY 4.0)</span>
-</div></footer>
+<footer><div class="in"><p>Deep Neural Network Visualizer, by <a href="https://github.com/burcuersari">burcuersari</a></p>
+<p>The digit network was trained on the UCI Optical Recognition of Handwritten Digits data set (E. Alpaydin, C. Kaynak, 1998; CC BY 4.0).</p></div></footer>
 
 <dialog id="big" aria-label="Enlarged picture"><img alt=""><button id="shut" type="button">Close</button></dialog>
 
@@ -336,15 +286,15 @@ function draw() {
   const back = phase === 2;
   const line = (a, b, w) => {
     const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-    return `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${w >= 0 ? '#00a87a' : '#cc79a7'}" stroke-width="${1.5 + Math.min(5, Math.abs(w) * 3)}"/>` +
-      (back ? `<path d="M${mx + 7} ${my - 8}L${mx - 8} ${my}L${mx + 7} ${my + 8}Z" fill="#e69f00"/>` : '');
+    return `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${w >= 0 ? '#8fd6a8' : '#f0a8c8'}" stroke-width="${1.5 + Math.min(5, Math.abs(w) * 3)}"/>` +
+      (back ? `<path d="M${mx + 7} ${my - 8}L${mx - 8} ${my}L${mx + 7} ${my + 8}Z" fill="#ffe28a"/>` : '');
   };
-  const node = (p, v, c) => `<circle cx="${p[0]}" cy="${p[1]}" r="29" fill="${v == null ? '#1e293b' : c}"/><text x="${p[0]}" y="${p[1] + 5}">${v == null ? '?' : v}</text>`;
+  const node = (p, v, c) => `<circle cx="${p[0]}" cy="${p[1]}" r="29" fill="${v == null ? '#1d352c' : c}"/><text x="${p[0]}" y="${p[1] + 5}">${v == null ? '?' : v}</text>`;
   $('#net').innerHTML =
     pos.x.map((a, i) => pos.h.map((b, j) => line(a, b, W[j][i])).join('')).join('') + pos.h.map((a, j) => line(a, pos.o, V[j])).join('') +
-    pos.x.map((p, i) => node(p, X[i], '#0b4a6e')).join('') + pos.h.map((p, j) => node(p, h && f(h[j]), '#0b5d49')).join('') + node(pos.o, out != null ? f(out) : null, '#0b5d49') +
+    pos.x.map((p, i) => node(p, X[i], '#2f6b8a')).join('') + pos.h.map((p, j) => node(p, h && f(h[j]), '#3d7a5f')).join('') + node(pos.o, out != null ? f(out) : null, '#3d7a5f') +
     `<text class="l" x="50" y="30">Inputs</text><text class="l" x="185" y="30">Hidden</text><text class="l" x="310" y="85">Output</text><text class="l" x="310" y="200">should be 1</text>` +
-    (loss != null ? `<text x="310" y="230" style="fill:#f0e442">loss ${loss.toFixed(4)}</text>` : '');
+    (loss != null ? `<text x="310" y="230" style="fill:#ffe28a">loss ${loss.toFixed(4)}</text>` : '');
   const say = [
     ['Ready', 'The lines are weights: green is positive, pink is negative, thicker is stronger. Learning means adjusting them.'],
     ['Forward', `The inputs flow left to right. Each neuron adds up its weighted inputs and squashes the result. The network answers ${out == null ? '' : f(out)}.`],
