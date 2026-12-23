@@ -1,4 +1,5 @@
-# Builds the visualizer and publishes it to GitHub Pages on every push to main.
+# The project moved to https://github.com/deep-neural-network-visualizer/deep-neural-network-visualizer.github.io
+# This only publishes the forward/ pages, which send visitors to the new address.
 # One-time setup: repo Settings > Pages > Build and deployment > Source: "GitHub Actions".
 name: Deploy to GitHub Pages
 
@@ -21,16 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: forward
 
   deploy:
     needs: build
