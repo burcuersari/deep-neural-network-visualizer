@@ -1,4 +1,4 @@
-# AI Network Visualizer
+# Deep Neural Network Visualizer
 
 An interactive neural network visualizer for students. Watch small networks (MLP, CNN, RNN, Transformer) learn step by step through the forward pass, loss, backpropagation and gradient descent, or upload your own model and dataset.
 

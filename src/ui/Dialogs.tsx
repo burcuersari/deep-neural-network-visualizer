@@ -93,7 +93,7 @@ export function JsonDialog({ onClose }: { onClose: () => void }) {
 }
 
 export function GuideDialog({ onClose }: { onClose: () => void }) {
-  return <Dialog title="How to use the AI Network Visualizer" onClose={onClose}>
+  return <Dialog title="How to use the Deep Neural Network Visualizer" onClose={onClose}>
     <p>A neural network is a stack of layers of numbers. This tool runs a tiny one in your browser so you can watch every number change as it learns. Nothing is pre-drawn: every value on screen is computed live.</p>
     <h3>Try this in five minutes</h3>
     <ol>
@@ -138,7 +138,7 @@ export function GuideDialog({ onClose }: { onClose: () => void }) {
     <h3>Keyboard</h3>
     <p>Tab moves between regions; arrow keys move between neurons or matrix cells; Enter opens a layer; [ and ] (or PageUp/PageDown) step to the previous/next layer (in an RNN, the previous/next timestep; in a Transformer, the previous/next op); Esc zooms back out (so does the ✕ on the pinned layer view, or a click on empty space in it). Shortcuts are ignored while you type in a field.</p>
     <h3>About</h3>
-    <p>Built from the AI Network Visualizer specification v3.9. This release covers the multilayer perceptron (MLP), convolutional (CNN), recurrent (RNN, LSTM) and Transformer families. The GPT-2 Small Explorer (Phase 5b) follows later. The Digits CNN was trained on the UCI “Optical Recognition of Handwritten Digits” data set (E. Alpaydin, C. Kaynak, 1998; CC BY 4.0). Colours use the colour-blind-safe Okabe-Ito palette. Works best on a desktop screen at least 1280 px wide.</p>
+    <p>Built from the Deep Neural Network Visualizer specification v3.9. This release covers the multilayer perceptron (MLP), convolutional (CNN), recurrent (RNN, LSTM) and Transformer families. The GPT-2 Small Explorer (Phase 5b) follows later. The Digits CNN was trained on the UCI “Optical Recognition of Handwritten Digits” data set (E. Alpaydin, C. Kaynak, 1998; CC BY 4.0). Colours use the colour-blind-safe Okabe-Ito palette. Works best on a desktop screen at least 1280 px wide.</p>
   </Dialog>;
 }
 
