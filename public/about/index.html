@@ -13,7 +13,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfaf5,#20241f);--grid:light-dark(#dfe6ea,#2b312b);--ink:light-dark(#23262b,#ece9df);--soft:light-dark(#555a60,#b9b8ac);--line:light-dark(#b9bfc2,#4b524a);
---pen:light-dark(#22409a,#a9bdf5);--red:light-dark(#c2362b,#ff9384);--note:light-dark(#f7e3a0,#4a411f);--print:light-dark(#fff,#33382f)}
+--pen:light-dark(#22409a,#a9bdf5);--red:light-dark(#b52d23,#ff9384);--note:light-dark(#f7e3a0,#4a411f);--print:light-dark(#fff,#33382f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -30,6 +30,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .text{max-width:66ch}.text p+p,h2+p{margin-top:14px}
 .soft{color:var(--soft)}
 .hand{font:700 25px/1.1 Caveat,'Segoe Print',cursive;color:var(--red)}
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.why{background:var(--note);padding:24px 26px 28px;transform:rotate(1.2deg);box-shadow:0 2px 7px rgb(0 0 0/.22)}
+.why h3{font:700 30px/1.1 Caveat,'Segoe Print',cursive;color:var(--red)}.why p{font:600 25px/1.25 Caveat,'Segoe Print',cursive;margin-top:8px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:3px;font-weight:700;text-decoration:none;background:#22409a;color:#fff;border:0}
 .btn:hover{background:#17307c}
 .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
@@ -102,7 +105,7 @@ dialog{border:0;padding:0;background:#0f172a;color:#fff;max-width:none;max-heigh
 dialog img{width:max(100%,1100px);max-width:none}
 #shut{position:fixed;top:14px;right:14px;min-height:44px;padding:0 20px;border:0;border-radius:3px;background:#fffdf4;color:#23262b;font-weight:700}
 
-@media(max-width:800px){.hero,.demo,.pane,.try,.try.flip,.try.small{grid-template-columns:minmax(0,1fr)}.try.flip>:first-child{order:0}.steps{columns:1}}
+@media(max-width:800px){.about,.hero,.demo,.pane,.try,.try.flip,.try.small{grid-template-columns:minmax(0,1fr)}.try.flip>:first-child{order:0}.steps{columns:1}}
 @media(max-width:600px){[role=tablist]{gap:0 14px}[role=tab]{font-size:17px}.see{grid-template-columns:minmax(0,1fr) 34px minmax(0,1.32fr)}.hand{font-size:22px}.pic i{width:27px;height:27px;font-size:20px;line-height:22px;border-width:2px}
 .shot,.see img,.ans img{border-width:4px}
 thead{display:none}tr{display:block;padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 38%,transparent)}th,td{display:block;border:0;padding:2px 0}tbody th{font-size:19px}td::before{content:attr(data-l) ": ";font-weight:700}}
@@ -128,12 +131,14 @@ thead{display:none}tr{display:block;padding:12px 0;border-top:1px solid color-mi
   </div>
 </div></section>
 
-<section class="band" id="what" style="padding-top:0"><div class="in"><div class="text">
+<section class="band" id="what" style="padding-top:0"><div class="in about"><div class="text">
   <h2>What is it?</h2>
   <p>A neural network is a lot of small calculations stacked in layers. In a textbook you usually see it as circles, arrows and formulas. Here you can run one and look at the numbers while they change.</p>
   <p>The networks are tiny on purpose, so you can follow them by eye. You can go one step at a time, stop when something looks strange, and click any layer to see how its values were calculated.</p>
   <p>It is mainly for students who are learning this for the first time. You don't need to install anything or make an account.</p>
-</div></div></section>
+</div>
+<aside class="why"><h3>Why I made it</h3><p>It is really hard to understand how AI works just theoretically. I thought it would help to visualize what is going on while you are learning.</p></aside>
+</div></section>
 
 <section class="band board" id="step"><div class="in">
   <h2>How does a network learn?</h2>
@@ -224,7 +229,6 @@ thead{display:none}tr{display:block;padding:12px 0;border-top:1px solid color-mi
     <dt>Do I need to know math or programming?</dt><dd>No. You can press Play and read the short notes. The equations and code are there when you want them.</dd>
     <dt>Does it work on a phone?</dt><dd>It opens, but everything gets very small. The app is laid out for a screen at least 1280 pixels wide.</dd>
     <dt>Can I run it on my own computer?</dt><dd>Yes. Download the code from <a href="https://github.com/burcuersari/deep-neural-network-visualizer">GitHub</a>, then run <code>npm ci</code> and <code>npm run dev</code>.</dd>
-    <dt>I'm colour-blind. Can I still use it?</dt><dd>The app uses the Okabe-Ito colours, which were chosen to stay distinguishable with common types of colour blindness.</dd>
   </dl>
   <div class="row"><a class="btn" href="https://burcuersari.github.io/deep-neural-network-visualizer/">Open the app</a><a href="https://github.com/burcuersari/deep-neural-network-visualizer">Code on GitHub</a></div>
 </div></section>
