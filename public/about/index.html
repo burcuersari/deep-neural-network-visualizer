@@ -30,9 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .text{max-width:66ch}.text p+p,h2+p{margin-top:14px}
 .soft{color:var(--soft)}
 .hand{font:700 25px/1.1 Caveat,'Segoe Print',cursive;color:var(--red)}
-.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 64px;align-items:center}
-.why{background:var(--note);padding:24px 26px 28px;transform:rotate(1.2deg);box-shadow:0 2px 7px rgb(0 0 0/.22)}
-.why h3{font:700 30px/1.1 Caveat,'Segoe Print',cursive;color:var(--red)}.why p{font:600 25px/1.25 Caveat,'Segoe Print',cursive;margin-top:8px}
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px;align-items:start}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:3px;font-weight:700;text-decoration:none;background:#22409a;color:#fff;border:0}
 .btn:hover{background:#17307c}
 .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
@@ -135,9 +133,12 @@ thead{display:none}tr{display:block;padding:12px 0;border-top:1px solid color-mi
   <h2>What is it?</h2>
   <p>A neural network is a lot of small calculations stacked in layers. In a textbook you usually see it as circles, arrows and formulas. Here you can run one and look at the numbers while they change.</p>
   <p>The networks are tiny on purpose, so you can follow them by eye. You can go one step at a time, stop when something looks strange, and click any layer to see how its values were calculated.</p>
-  <p>It is mainly for students who are learning this for the first time. You don't need to install anything or make an account.</p>
 </div>
-<aside class="why"><h3>Why I made it</h3><p>It is really hard to understand how AI works just theoretically. I thought it would help to visualize what is going on while you are learning.</p></aside>
+<div class="text">
+  <h2>The purpose</h2>
+  <p>Theory alone rarely makes it clear how AI works. Formulas describe each step, but they don't show how the steps fit together or what changes while a network is learning.</p>
+  <p>This project makes that process visible, so that students can connect what they read with what they see. It is meant to be used alongside a course or a textbook, and there is nothing to install and no account to make.</p>
+</div>
 </div></section>
 
 <section class="band board" id="step"><div class="in">
