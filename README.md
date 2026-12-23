@@ -4,6 +4,8 @@ An interactive neural network visualizer for students. Watch small networks (MLP
 
 **Live site:** https://burcuersari.github.io/deep-neural-network-visualizer/
 
+**About the app and how to use it:** https://burcuersari.github.io/deep-neural-network-visualizer/about/
+
 ## Run locally
 
 ```
